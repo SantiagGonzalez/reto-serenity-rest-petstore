@@ -1,0 +1,15 @@
+plugins { id 'java'; id 'net.serenity-bdd.serenity-gradle-plugin' version '5.4.1' }
+
+repositories { mavenCentral() }
+ext { serenityVersion = '5.4.1'; junitVersion = '5.11.4'; poiVersion = '5.4.1' }
+dependencies {
+ testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+ testImplementation "net.serenity-bdd:serenity-junit5:${serenityVersion}"
+ testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+ testImplementation "net.serenity-bdd:serenity-screenplay-rest:${serenityVersion}"
+ testImplementation "net.serenity-bdd:serenity-rest-assured:${serenityVersion}"
+ testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+ testImplementation "org.apache.poi:poi-ooxml:${poiVersion}"
+}
+test { useJUnitPlatform(); systemProperties System.getProperties(); finalizedBy aggregate }
+serenity { reports = ['single-page-html'] }
